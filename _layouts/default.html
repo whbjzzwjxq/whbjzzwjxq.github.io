@@ -283,9 +283,15 @@
         </table>
         <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin-right:auto;margin-left:auto;">
           <tr>
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Browsers</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Uncovered critical sandbox-escape use-after-free, heap buffer overflow, and integer overflow vulnerabilities across <b>Google Chrome</b> (WebCodecs, Proxy, Network, Rendering, WebRTC, WebGL), accepted through the Chrome VRP (e.g., <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5280">CVE-2026-5280</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6297">CVE-2026-6297</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4454">CVE-2026-4454</a>).
+            </td>
+          </tr>
+          <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Linux Network</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered high-severity protocol and memory-safety vulnerabilities, including OpenSSH certificate type confusion, DKIM/DMARC auth bypass, remote DoS, HTTP/3 frame desynchronization, and heap/RTP OOB reads, across open-source networking, DNS, email, routing, and cryptographic stacks such as <b>GnuPG (libksba)</b>, <b>Hyperium (h3)</b>, <b>WebRTC.rs</b>, <b>NLnet Labs (Routinator)</b>, <b>Stalwart Labs</b>, and <b>russh</b> (e.g., <a href="https://static.dev.gnupg.org/T8587.html">GnuPG T8587</a>, <a href="https://github.com/NLnetLabs/rpki-rs/pull/410">rpki-rs#410</a>, <a href="https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3">stalwart v1.2.3</a>).
+              Uncovered high-severity protocol and memory-safety vulnerabilities, including OpenSSH certificate type confusion, DKIM/DMARC auth bypass, remote DoS, HTTP/3 frame desynchronization, and heap/RTP OOB reads, across open-source networking, DNS, email, routing, and cryptographic stacks such as <b>GnuPG (libksba)</b>, <b>Hyperium (h3)</b>, <b>WebRTC.rs</b>, <b>NLnet Labs (Routinator)</b>, <b>Stalwart Labs</b>, and <b>russh</b> (e.g., <a href="https://github.com/hyperium/hyper/security/advisories/GHSA-6m2f-g7hj-rjw8">GHSA-6m2f-g7hj-rjw8</a>, <a href="https://github.com/webrtc-rs/rtc/security/advisories/GHSA-jxf8-h2fr-g77p">GHSA-jxf8-h2fr-g77p</a>, <a href="https://github.com/Eugeny/russh/security/advisories/GHSA-x27v-4rm5-89m6">GHSA-x27v-4rm5-89m6</a>).
             </td>
           </tr>
           <tr>
@@ -297,7 +303,7 @@
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Databases</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered critical cross-tenant isolation bypasses, read-only SQL guardrail write/SPI bypasses, and query-execution crashes and semantic bugs across AI/MCP database gateways and SQL engines including <b>DB-GPT</b>, <b>CrateDB</b>, <b>Doltgresql</b>, <b>Dataherald</b>, <b>SQLBot</b>, and <b>AiSOC</b> (e.g., <a href="https://github.com/eosphoros-ai/DB-GPT/issues/3474">DB-GPT#3474</a>, <a href="https://github.com/dolthub/doltgresql/issues/3981">doltgresql#3981</a>, <a href="https://github.com/Dataherald/dataherald/issues/536">Dataherald#536</a>).
+              Uncovered critical cross-tenant isolation bypasses, read-only SQL guardrail write/SPI bypasses, and query-execution crashes and semantic bugs across AI/MCP database gateways and SQL engines including <b>DB-GPT</b>, <b>CrateDB</b>, <b>Doltgresql</b>, <b>Dataherald</b>, <b>SQLBot</b>, and <b>AiSOC</b> (e.g., <a href="https://github.com/beenuar/AiSOC/security/advisories/GHSA-9cpj-pm43-5c25">GHSA-9cpj-pm43-5c25</a>, <a href="https://github.com/eosphoros-ai/DB-GPT/issues/3474">DB-GPT#3474</a>, <a href="https://github.com/dolthub/doltgresql/issues/3981">doltgresql#3981</a>).
             </td>
           </tr>
           <tr>
@@ -413,7 +419,7 @@
             <td style="padding:6px 2.5%;width:15%;white-space:nowrap;vertical-align:top"><b>2024 – Present</b></td>
             <td style="padding:6px 0;vertical-align:top">
               <b>Co-founder &amp; Principal Architect</b>, <a href="https://riema.xyz/">Riema Labs</a><br>
-              <span style="color:#666">Venture-backed ($12M raised). Led a 40-person engineering organization shipping production systems to 150K+ users through an AI-first engineering transformation; drove AI-era system design and quality control via explicit state-machine/schema contracts, automated contract lints, coverage ratchets, and AI review gates in CI.</span>
+              <span style="color:#666">Venture-backed ($12M raised). Led a 20-person engineering organization shipping production systems to 150K+ users through an AI-first engineering transformation; drove AI-era system design and quality control via explicit state-machine/schema contracts, automated contract lints, coverage ratchets, and AI review gates in CI.</span>
             </td>
           </tr>
           <tr>
