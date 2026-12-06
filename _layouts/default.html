@@ -29,10 +29,10 @@
                 <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>.
               </p>
               <p>
-                My research brings <b>programming languages and formal methods</b> into LLM systems, aiming to build <b>reliable and controllable intelligence</b>. Viewing coding capabilities as a foundation for general-purpose AI, I develop formal verification, synthesis, analysis, and fuzzing techniques across both LLM lifecycles and critical systems:
+                My research brings <b>programming languages and formal methods</b> into LLM systems, aiming to build <b>reliable and controllable intelligence</b>. Viewing coding capabilities as a foundation for general-purpose AI, I develop formal verification, synthesis, analysis, and fuzzing techniques across LLM lifecycles and <b>cybersecurity</b>:
               </p>
               <ul style="margin:6px 0 12px 0;padding-left:20px;">
-                <li style="margin-bottom:4px;"><b>Coding &amp; Agentic LLMs:</b> Specification-grounded analysis (<i>SEMIA</i>), fuzzing (<i>SEFZ</i>), runtime enforcement (<i>VIGIL</i>), and multi-agent vulnerability synthesis.</li>
+                <li style="margin-bottom:4px;"><b>Formal Methods for Coding &amp; Agentic LLMs:</b> Specification-grounded analysis (<i>SEMIA</i>), fuzzing (<i>SEFZ</i>), runtime enforcement (<i>VIGIL</i>), and multi-agent vulnerability synthesis.</li>
                 <li style="margin-bottom:4px;"><b>Compilers, Virtual Machines &amp; Proof Systems:</b> Synthesis-aided compilation (<i>Tabby</i>), VM fuzzing (<i>BEAK</i>), and constraint static analysis (<i>ZKAP</i>) over finite-field IRs.</li>
                 <li><b>Financial &amp; Distributed Protocols:</b> Attack synthesis over nonlinear arithmetic (<i>FORAY</i>) and verification-guided asynchronous protocol design (<i>Thunderbolt</i>).</li>
               </ul>
@@ -56,7 +56,7 @@
         <!-- Navigation -->
         <div class="nav-bar">
           <a href="#sec-publications">Publications</a>
-          <a href="#sec-vulns">Zero-Day Discoveries</a>
+          <a href="#sec-vulns">Selected Zero-Day Discoveries</a>
           <a href="#sec-talks">Talks</a>
           <a href="#sec-grants">Grants & Awards</a>
           <a href="#sec-experience">Experience</a>
@@ -117,7 +117,6 @@
               <span class="pub-authors"><b>Hongbo Wen</b>, Jingyu Ke, Hanzhi Liu, Yanju Chen, Yu Feng</span><br>
               <span class="pub-links">
                 <a href="/pdfs/27_NDSS_BEAK.pdf">pdf</a> /
-                <a href="https://arxiv.org/abs/2611.29260">arXiv</a> /
                 <a href="/bibtexs/Beak.bib">bib</a> /
                 <a href="https://github.com/whbjzzwjxq/beak-fuzz">code</a>
               </span>
@@ -274,63 +273,49 @@
           </tbody>
         </table>
 
-        <!-- ==================== Zero-Day Discoveries ==================== -->
+        <!-- ==================== Selected Zero-Day Discoveries ==================== -->
         <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin-right:auto;margin-left:auto;">
           <tr>
             <td style="padding:20px 2.5% 0 2.5%">
-              <h2 id="sec-vulns">Zero-Day Discoveries</h2>
+              <h2 id="sec-vulns">Selected Zero-Day Discoveries</h2>
             </td>
           </tr>
         </table>
         <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin-right:auto;margin-left:auto;">
           <tr>
-            <td style="padding:8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Linux Network</b></td>
-            <td style="padding:8px 0;vertical-align:top">
-              Uncovered <b>12 confirmed/fixed</b> high- and medium-severity vulnerabilities across open-source Linux networking, DNS, email, routing, and cryptographic protocol implementations using formal RFC specification checking and differential fuzzing (under coordinated disclosure; public examples include <a href="https://github.com/quinn-rs/quinn/issues/3037">quinn#3037</a> and <a href="https://github.com/bgpkit/bgpkit-parser/issues/370">bgpkit-parser#370</a>).
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Linux Network</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Uncovered high-severity protocol and memory-safety vulnerabilities, including OpenSSH certificate type confusion, DKIM/DMARC auth bypass, remote DoS, HTTP/3 frame desynchronization, and heap/RTP OOB reads, across open-source networking, DNS, email, routing, and cryptographic stacks such as <b>GnuPG (libksba)</b>, <b>Hyperium (h3)</b>, <b>WebRTC.rs</b>, <b>NLnet Labs (Routinator)</b>, <b>Stalwart Labs</b>, and <b>russh</b> (e.g., <a href="https://static.dev.gnupg.org/T8587.html">GnuPG T8587</a>, <a href="https://github.com/NLnetLabs/rpki-rs/pull/410">rpki-rs#410</a>, <a href="https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3">stalwart v1.2.3</a>).
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>LLM Kernels</b></td>
-            <td style="padding:8px 0;vertical-align:top">
-              Uncovered <b>6 fixed</b> high- and medium-severity kernel and compiler bugs in <a href="https://github.com/ml-explore/mlx">Apple MLX</a> (spanning Metal/CUDA attention and layer-norm kernels, CPU reductions, and shape compilation; e.g., <a href="https://github.com/ml-explore/mlx/issues/4974">mlx#4974</a>, <a href="https://github.com/ml-explore/mlx/issues/5013">mlx#5013</a>), with additional reports under review across major LLM inference engines.
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>LLM Kernels</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Uncovered high-severity GPU/CPU memory corruption, out-of-slice overwrites, GGUF quantization OOB reads, crashes, and silent numerical bugs across major LLM inference and kernel libraries including <b>NVIDIA TensorRT-LLM</b>, <b>Apple MLX</b>, <b>llama.cpp</b>, <b>SGLang</b>, and <b>Flash Linear Attention</b> (e.g., <a href="https://github.com/ml-explore/mlx/issues/5013">mlx#5013</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/33199">llama.cpp#33199</a>, <a href="https://github.com/sgl-project/sglang/issues/54244">sglang#54244</a>).
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Databases</b></td>
-            <td style="padding:8px 0;vertical-align:top">
-              Uncovered <b>2 confirmed/fixed</b> high-severity query-execution and optimizer bugs in <a href="https://github.com/crate/crate">CrateDB</a> (<a href="https://github.com/crate/crate/issues/20717">crate#20717</a>, fixed) and <a href="https://github.com/dolthub/doltgresql">Doltgresql</a> (<a href="https://github.com/dolthub/doltgresql/issues/3981">doltgresql#3981</a>, confirmed).
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Databases</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Uncovered critical cross-tenant isolation bypasses, read-only SQL guardrail write/SPI bypasses, and query-execution crashes and semantic bugs across AI/MCP database gateways and SQL engines including <b>DB-GPT</b>, <b>CrateDB</b>, <b>Doltgresql</b>, <b>Dataherald</b>, <b>SQLBot</b>, and <b>AiSOC</b> (e.g., <a href="https://github.com/eosphoros-ai/DB-GPT/issues/3474">DB-GPT#3474</a>, <a href="https://github.com/dolthub/doltgresql/issues/3981">doltgresql#3981</a>, <a href="https://github.com/Dataherald/dataherald/issues/536">Dataherald#536</a>).
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>LLM Security</b></td>
-            <td style="padding:8px 0;vertical-align:top">
-              Filed <b>50+ zero-day</b> security advisories on OpenClaw/ClawHub agent skills,
-              covering credential leakage, RCE, PII exfiltration, and indirect prompt injection
-              (e.g., <a href="https://github.com/openclaw/clawhub/issues/1911">clawhub#1911</a>).
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>LLM Security</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Uncovered critical vulnerabilities, including unconfirmed local command execution, approval bypass, prompt-steered XSS, and credential/seed-phrase leakage, across <b>OpenClaw / ClawHub</b> agent skills using <i>SEMIA</i> (e.g., <a href="https://github.com/openclaw/clawhub/issues/1909">clawhub#1909</a>, <a href="https://github.com/openclaw/clawhub/issues/1902">#1902</a>, <a href="https://github.com/openclaw/clawhub/issues/1901">#1901</a>).
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Financial</b></td>
-            <td style="padding:8px 0;vertical-align:top">
-              Discovered <b>10 zero-day</b> logical vulnerabilities on BNB Chain DeFi protocols and synthesized end-to-end exploits reproducing <b>$21M+</b> in historical attacks using <i>FORAY</i>
-              (e.g., <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/e2cc0be819257db7db56a5a424babccdbb99412b/past/2022/README.md#20220606-discover---flashloan--price-oracle-manipulation">Discover</a>).
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Financial</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Discovered critical logical vulnerabilities, including flash-loan price-discrepancy and swap-rate manipulation, across <b>BNB Chain</b> DeFi protocols (e.g., <b>Haven</b>) and synthesized end-to-end exploits reproducing historical attacks using <i>FORAY</i> (e.g., <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/e2cc0be819257db7db56a5a424babccdbb99412b/past/2022/README.md#20220606-discover---flashloan--price-oracle-manipulation">Discover</a>).
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>ZKP</b></td>
-            <td style="padding:8px 0;vertical-align:top">
-              Discovered <b>14 zero-day vulnerabilities</b> with <i>BEAK</i> (NDSS'27) while analyzing eight zkVMs:
-              <a href="https://github.com/scroll-tech/ceno">Ceno</a>,
-              <a href="https://github.com/a16z/jolt">Jolt</a>,
-              <a href="https://github.com/nexus-xyz/nexus-zkvm">Nexus</a>,
-              <a href="https://github.com/openvm-org/openvm">OpenVM</a>,
-              <a href="https://github.com/brevis-network/pico">Pico</a>,
-              <a href="https://github.com/powdr-labs/powdr">Powdr</a>,
-              <a href="https://github.com/risc0/risc0">RISC Zero</a>, and
-              <a href="https://github.com/succinctlabs/sp1">SP1</a>,
-              as well as additional zero-day vulnerabilities in widely-used Circom projects using <i>ZKAP</i>,
-              including <b>0xPARC</b>, <b>Polygon-ZK</b>, <b>Axiom</b>, <b>iden3</b>, and <b>privacy-ethereum</b>
-              (e.g., <a href="https://github.com/0xPARC/zk-bug-tracker#3-circom-pairing-missing-output-check-constraint">circom-pairing</a>).
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top"><b>Zero-Knowledge Proof</b></td>
+            <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
+              Discovered critical soundness, RISC-V ISA invariant, and under-constrained circuit vulnerabilities across major zkVMs (<b>RISC Zero</b>, <b>SP1</b>, <b>Jolt</b>, <b>OpenVM</b>, <b>Pico</b>, <b>Nexus</b>, <b>Ceno</b>, <b>Powdr</b>) and Circom libraries (<b>0xPARC</b>, <b>iden3</b>, <b>Dark Forest</b>, <b>Hermez</b>, <b>Electron Labs</b>) using <i>BEAK</i> and <i>ZKAP</i> (e.g., <a href="https://github.com/openvm-org/openvm/pull/602">openvm#602</a>, <a href="https://github.com/brevis-network/pico/pull/97">pico#97</a>, <a href="https://github.com/0xPARC/zk-bug-tracker#3-circom-pairing-missing-output-check-constraint">circom-pairing</a>).
             </td>
           </tr>
         </table>
@@ -344,6 +329,11 @@
           </tr>
         </table>
         <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin-right:auto;margin-left:auto;">
+          <tr class="talk-entry">
+            <td style="padding:6px 2.5%;width:15%;white-space:nowrap"><b>Nov 2026</b></td>
+            <td style="padding:6px 0">Thunderbolt: Fast Asynchronous Off-Chain Bitcoin Transfers</td>
+            <td style="padding:6px 2.5%;white-space:nowrap;color:#666"><i>ACM CCS '26</i>, The Hague, Netherlands</td>
+          </tr>
           <tr class="talk-entry">
             <td style="padding:6px 2.5%;width:15%;white-space:nowrap"><b>Feb 2026</b></td>
             <td style="padding:6px 0">Tabby: A Synthesis-Aided Compiler for High-Performance Zero-Knowledge Proof Circuits</td>
