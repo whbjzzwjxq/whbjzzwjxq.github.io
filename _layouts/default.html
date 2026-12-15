@@ -29,12 +29,12 @@
                 <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>.
               </p>
               <p>
-                My research brings <b>programming languages and formal methods</b> into LLM systems, aiming to build <b>reliable and controllable intelligence</b>. Viewing coding capabilities as a foundation for general-purpose AI, I develop formal verification, synthesis, analysis, and fuzzing techniques across LLM lifecycles and <b>cybersecurity</b>:
+                My research lies at the intersection of <b>formal methods and LLM security</b>, aiming to build <b>reliable and controllable intelligence</b> across AI systems and critical software:
               </p>
               <ul style="margin:6px 0 12px 0;padding-left:20px;">
-                <li style="margin-bottom:4px;"><b>Formal Methods for Coding &amp; Agentic LLMs:</b> Specification-grounded analysis (<i>SEMIA</i>), fuzzing (<i>SEFZ</i>), runtime enforcement (<i>VIGIL</i>), and multi-agent vulnerability synthesis.</li>
-                <li style="margin-bottom:4px;"><b>Compilers, Virtual Machines &amp; Proof Systems:</b> Synthesis-aided compilation (<i>Tabby</i>), VM fuzzing (<i>BEAK</i>), and constraint static analysis (<i>ZKAP</i>) over finite-field IRs.</li>
-                <li><b>Financial &amp; Distributed Protocols:</b> Attack synthesis over nonlinear arithmetic (<i>FORAY</i>) and verification-guided asynchronous protocol design (<i>Thunderbolt</i>).</li>
+                <li style="margin-bottom:4px;"><b>Security for LLMs:</b> Runtime guardrails, static/safety analysis for agents and tool use, LLM supply-chain security, and inference kernel safety (<i>SEMIA</i>, <i>VIGIL</i>, <i>Agentic Workflows</i>, <i>Your Agent Is Mine</i>).</li>
+                <li style="margin-bottom:4px;"><b>Red Teaming:</b> Semantic fuzzing for agent skills and AI/MCP guardrails, plus multi-agent and formal-methods vulnerability discovery (<i>SEFZ</i>, <i>FORAY</i>, <i>Multi-Agent Harnesses</i>).</li>
+                <li><b>Cryptographic Systems:</b> Semantic fuzzing of zkVMs, verified asynchronous protocols, synthesis-aided circuit compilation, and static analysis over finite-field IRs (<i>BEAK</i>, <i>Thunderbolt</i>, <i>Tabby</i>, <i>ZKAP</i>).</li>
               </ul>
               <p>
                 My work has been supported by <b>Google Security</b>, <b>a16z crypto</b>, and <b>Ethereum Foundation</b>.
@@ -285,43 +285,43 @@
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Browsers</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered critical sandbox-escape use-after-free, heap buffer overflow, and integer overflow vulnerabilities across <b>Google Chrome</b> (WebCodecs, Proxy, Network, Rendering, WebRTC, WebGL), accepted through the Chrome VRP (e.g., <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5280">CVE-2026-5280</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6297">CVE-2026-6297</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4454">CVE-2026-4454</a>).
+              Uncovered sandbox-escape UAF, heap buffer overflow, and integer overflow bugs in <b>Google Chrome</b> (WebCodecs, Proxy, Network, Rendering, WebRTC, WebGL), accepted via Chrome VRP (Reports: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5280">CVE-2026-5280</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-6297">CVE-2026-6297</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-4454">CVE-2026-4454</a>).
             </td>
           </tr>
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Linux Network</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered high-severity protocol and memory-safety vulnerabilities, including OpenSSH certificate type confusion, DKIM/DMARC auth bypass, remote DoS, HTTP/3 frame desynchronization, and heap/RTP OOB reads, across open-source networking, DNS, email, routing, and cryptographic stacks such as <b>GnuPG (libksba)</b>, <b>rPGP</b>, <b>Hyperium (h3)</b>, <b>WebRTC.rs</b>, <b>NLnet Labs (Routinator)</b>, <b>Stalwart Labs</b>, and <b>russh</b> (e.g., <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152081">CVE-2026-152081</a>, <a href="https://github.com/hyperium/hyper/security/advisories/GHSA-6m2f-g7hj-rjw8">GHSA-6m2f-g7hj-rjw8</a>, <a href="https://github.com/webrtc-rs/rtc/security/advisories/GHSA-jxf8-h2fr-g77p">GHSA-jxf8-h2fr-g77p</a>, <a href="https://github.com/Eugeny/russh/security/advisories/GHSA-x27v-4rm5-89m6">GHSA-x27v-4rm5-89m6</a>).
+              Uncovered OpenPGP signature-binding bypass, OpenSSH certificate confusion, DKIM/DMARC bypass, HTTP/3 frame desync, and heap/RTP OOB reads across Linux Rust replacement stacks (<b>rPGP</b>, <b>Hyperium h3</b>, <b>WebRTC.rs</b>, <b>NLnet Labs Routinator</b>, <b>Stalwart Labs</b>, <b>russh</b>) and <b>GnuPG (libksba)</b> (Reports: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152081">CVE-2026-152081</a>, <a href="https://github.com/hyperium/hyper/security/advisories/GHSA-6m2f-g7hj-rjw8">GHSA-6m2f-g7hj-rjw8</a>, <a href="https://github.com/webrtc-rs/rtc/security/advisories/GHSA-jxf8-h2fr-g77p">GHSA-jxf8-h2fr-g77p</a>, <a href="https://github.com/Eugeny/russh/security/advisories/GHSA-x27v-4rm5-89m6">GHSA-x27v-4rm5-89m6</a>).
             </td>
           </tr>
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>LLM Kernels</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered high-severity GPU/CPU memory corruption, out-of-slice overwrites, GGUF quantization OOB reads, crashes, and silent numerical bugs across major LLM inference and kernel libraries including <b>NVIDIA TensorRT-LLM</b>, <b>Apple MLX</b>, <b>llama.cpp</b>, <b>SGLang</b>, and <b>Flash Linear Attention</b> (e.g., <a href="https://github.com/ml-explore/mlx/issues/5013">mlx#5013</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/33199">llama.cpp#33199</a>, <a href="https://github.com/sgl-project/sglang/issues/54244">sglang#54244</a>).
+              Uncovered GPU/CPU memory corruption, out-of-slice overwrites, GGUF quantization OOB reads, crashes, and silent numerical bugs across <b>NVIDIA TensorRT-LLM</b>, <b>Google JAX</b>, <b>Apple MLX</b>, <b>Meta xFormers</b>, <b>llama.cpp</b>, <b>SGLang</b>, and <b>Flash Linear Attention</b>, with multiple fixes merged directly by core maintainers (Reports: <a href="https://github.com/ggml-org/llama.cpp/issues/33199">llama.cpp#33199</a>, <a href="https://github.com/fla-org/flash-linear-attention/issues/1894">fla#1894</a>, <a href="https://github.com/ml-explore/mlx/issues/5013">mlx#5013</a>, <a href="https://github.com/jax-ml/jax/issues/42927">jax#42927</a>, <a href="https://github.com/sgl-project/sglang/issues/54244">sglang#54244</a>).
             </td>
           </tr>
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Databases</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered critical cross-tenant isolation bypasses, read-only SQL guardrail write/SPI bypasses, and query-execution crashes and semantic bugs across AI/MCP database gateways and SQL engines including <b>DB-GPT</b>, <b>CrateDB</b>, <b>Doltgresql</b>, <b>Dataherald</b>, <b>SQLBot</b>, and <b>AiSOC</b> (e.g., <a href="https://github.com/beenuar/AiSOC/security/advisories/GHSA-9cpj-pm43-5c25">GHSA-9cpj-pm43-5c25</a>, <a href="https://github.com/eosphoros-ai/DB-GPT/issues/3474">DB-GPT#3474</a>, <a href="https://github.com/dolthub/doltgresql/issues/3981">doltgresql#3981</a>).
+              Uncovered cross-tenant isolation bypasses, read-only SQL guardrail bypasses, and query crashes across AI/MCP database gateways and SQL engines including <b>Apache Airflow</b>, <b>DB-GPT</b>, <b>Bytebase (DBHub)</b>, <b>CrateDB</b>, <b>Doltgresql</b>, <b>RisingWave</b>, and <b>AiSOC</b> (Reports: <a href="https://github.com/beenuar/AiSOC/security/advisories/GHSA-9cpj-pm43-5c25">GHSA-9cpj-pm43-5c25</a>, <a href="https://github.com/apache/airflow/pull/78265">airflow#78265</a>, <a href="https://github.com/bytebase/dbhub/issues/561">dbhub#561</a>, <a href="https://github.com/eosphoros-ai/DB-GPT/issues/3474">DB-GPT#3474</a>, <a href="https://github.com/dolthub/doltgresql/issues/3981">doltgresql#3981</a>).
             </td>
           </tr>
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>LLM Security</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered critical vulnerabilities, including unconfirmed local command execution, approval bypass, prompt-steered XSS, and credential/seed-phrase leakage, across <b>OpenClaw / ClawHub</b> agent skills using <i>SEMIA</i> (e.g., <a href="https://github.com/openclaw/clawhub/issues/1909">clawhub#1909</a>, <a href="https://github.com/openclaw/clawhub/issues/1902">#1902</a>, <a href="https://github.com/openclaw/clawhub/issues/1901">#1901</a>).
+              Uncovered unconfirmed local command execution, approval bypass, prompt-steered XSS, and credential/seed-phrase leakage across <b>OpenClaw / ClawHub</b> agent skills (Reports: <a href="https://github.com/openclaw/clawhub/issues/1909">clawhub#1909</a>, <a href="https://github.com/openclaw/clawhub/issues/1902">#1902</a>, <a href="https://github.com/openclaw/clawhub/issues/1901">#1901</a>).
             </td>
           </tr>
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Financial</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Discovered critical logical vulnerabilities, including flash-loan price-discrepancy and swap-rate manipulation, across <b>BNB Chain</b> DeFi protocols (e.g., <b>Haven</b>) and synthesized end-to-end exploits reproducing historical attacks using <i>FORAY</i> (e.g., <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/e2cc0be819257db7db56a5a424babccdbb99412b/past/2022/README.md#20220606-discover---flashloan--price-oracle-manipulation">Discover</a>).
+              Uncovered flash-loan price-discrepancy and swap-rate manipulation vulnerabilities across <b>BNB Chain</b> DeFi protocols (e.g., <b>Haven</b>) and synthesized end-to-end exploits reproducing historical attacks (Reports: <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/e2cc0be819257db7db56a5a424babccdbb99412b/past/2022/README.md#20220606-discover---flashloan--price-oracle-manipulation">Discover</a>).
             </td>
           </tr>
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Cryptographic</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Discovered critical soundness, RISC-V ISA invariant, and under-constrained circuit vulnerabilities across major zkVMs (<b>RISC Zero</b>, <b>SP1</b>, <b>Jolt</b>, <b>OpenVM</b>, <b>Pico</b>, <b>Nexus</b>, <b>Ceno</b>, <b>Powdr</b>) and Circom libraries (<b>0xPARC</b>, <b>iden3</b>, <b>Dark Forest</b>, <b>Hermez</b>, <b>Electron Labs</b>) using <i>BEAK</i> and <i>ZKAP</i> (e.g., <a href="https://github.com/openvm-org/openvm/pull/602">openvm#602</a>, <a href="https://github.com/brevis-network/pico/pull/97">pico#97</a>, <a href="https://github.com/0xPARC/zk-bug-tracker#3-circom-pairing-missing-output-check-constraint">circom-pairing</a>).
+              Uncovered critical soundness, RISC-V ISA invariant, and under-constrained circuit bugs across major zero-knowledge virtual machines (<b>RISC Zero</b>, <b>SP1</b>, <b>Jolt</b>, <b>OpenVM</b>, <b>Pico</b>, <b>Nexus</b>, <b>Ceno</b>, <b>Powdr</b>) and Circom libraries (<b>0xPARC</b>, <b>iden3</b>, <b>Dark Forest</b>, <b>Hermez</b>, <b>Electron Labs</b>) (Reports: <a href="https://github.com/openvm-org/openvm/pull/602">openvm#602</a>, <a href="https://github.com/brevis-network/pico/pull/97">pico#97</a>, <a href="https://github.com/0xPARC/zk-bug-tracker#3-circom-pairing-missing-output-check-constraint">circom-pairing</a>).
             </td>
           </tr>
         </table>
