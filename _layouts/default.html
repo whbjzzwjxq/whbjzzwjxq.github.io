@@ -56,7 +56,7 @@
         <!-- Navigation -->
         <div class="nav-bar">
           <a href="#sec-publications">Publications</a>
-          <a href="#sec-vulns">Selected Zero-Day Discoveries</a>
+          <a href="#sec-vulns">Selected CVEs &amp; Bugs</a>
           <a href="#sec-talks">Talks</a>
           <a href="#sec-grants">Grants & Awards</a>
           <a href="#sec-experience">Experience</a>
@@ -141,7 +141,7 @@
           <tr>
             <td style="padding:12px 2.5%;width:75%;vertical-align:middle">
               <span class="pub-venue">NDSS'27</span>
-              <span class="label label-crypto">ZKP</span>
+              <span class="label label-cryptographic">Cryptographic</span>
               <span class="label label-method">Program Fuzzing</span><br>
               <a href="https://arxiv.org/abs/2611.29260">
                 <papertitle>Revealing Semantic Gaps in Zero-Knowledge Virtual Machines via Obligation-Targeted Semantic Fuzzing</papertitle>
@@ -180,7 +180,7 @@
           <tr>
             <td style="padding:12px 2.5%;width:75%;vertical-align:middle">
               <span class="pub-venue">OOPSLA'25</span>
-              <span class="label label-crypto">ZKP</span>
+              <span class="label label-cryptographic">Cryptographic</span>
               <span class="label label-method">Program Optimization</span><br>
               <a href="https://dl.acm.org/doi/10.1145/3763110">
                 <papertitle>Tabby: A Synthesis-Aided Compiler for High-Performance Zero-Knowledge Proof Circuits</papertitle>
@@ -218,7 +218,7 @@
           <tr>
             <td style="padding:12px 2.5%;width:75%;vertical-align:middle">
               <span class="pub-venue">USENIX Security'24</span>
-              <span class="label label-crypto">ZKP</span>
+              <span class="label label-cryptographic">Cryptographic</span>
               <span class="label label-method">Program Analysis</span><br>
               <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/wen">
                 <papertitle>Practical Security Analysis of Zero-Knowledge Proof Circuits</papertitle>
@@ -273,11 +273,11 @@
           </tbody>
         </table>
 
-        <!-- ==================== Selected Zero-Day Discoveries ==================== -->
+        <!-- ==================== Selected CVEs & Bugs ==================== -->
         <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin-right:auto;margin-left:auto;">
           <tr>
             <td style="padding:20px 2.5% 0 2.5%">
-              <h2 id="sec-vulns">Selected Zero-Day Discoveries</h2>
+              <h2 id="sec-vulns">Selected CVEs &amp; Bugs</h2>
             </td>
           </tr>
         </table>
@@ -291,7 +291,7 @@
           <tr>
             <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Linux Network</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
-              Uncovered high-severity protocol and memory-safety vulnerabilities, including OpenSSH certificate type confusion, DKIM/DMARC auth bypass, remote DoS, HTTP/3 frame desynchronization, and heap/RTP OOB reads, across open-source networking, DNS, email, routing, and cryptographic stacks such as <b>GnuPG (libksba)</b>, <b>Hyperium (h3)</b>, <b>WebRTC.rs</b>, <b>NLnet Labs (Routinator)</b>, <b>Stalwart Labs</b>, and <b>russh</b> (e.g., <a href="https://github.com/hyperium/hyper/security/advisories/GHSA-6m2f-g7hj-rjw8">GHSA-6m2f-g7hj-rjw8</a>, <a href="https://github.com/webrtc-rs/rtc/security/advisories/GHSA-jxf8-h2fr-g77p">GHSA-jxf8-h2fr-g77p</a>, <a href="https://github.com/Eugeny/russh/security/advisories/GHSA-x27v-4rm5-89m6">GHSA-x27v-4rm5-89m6</a>).
+              Uncovered high-severity protocol and memory-safety vulnerabilities, including OpenSSH certificate type confusion, DKIM/DMARC auth bypass, remote DoS, HTTP/3 frame desynchronization, and heap/RTP OOB reads, across open-source networking, DNS, email, routing, and cryptographic stacks such as <b>GnuPG (libksba)</b>, <b>rPGP</b>, <b>Hyperium (h3)</b>, <b>WebRTC.rs</b>, <b>NLnet Labs (Routinator)</b>, <b>Stalwart Labs</b>, and <b>russh</b> (e.g., <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152081">CVE-2026-152081</a>, <a href="https://github.com/hyperium/hyper/security/advisories/GHSA-6m2f-g7hj-rjw8">GHSA-6m2f-g7hj-rjw8</a>, <a href="https://github.com/webrtc-rs/rtc/security/advisories/GHSA-jxf8-h2fr-g77p">GHSA-jxf8-h2fr-g77p</a>, <a href="https://github.com/Eugeny/russh/security/advisories/GHSA-x27v-4rm5-89m6">GHSA-x27v-4rm5-89m6</a>).
             </td>
           </tr>
           <tr>
@@ -319,7 +319,7 @@
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top"><b>Zero-Knowledge Proof</b></td>
+            <td style="padding:8px 0 8px 2.5%;width:15%;vertical-align:top;white-space:nowrap"><b>Cryptographic</b></td>
             <td style="padding:8px 2.5% 8px 20px;vertical-align:top">
               Discovered critical soundness, RISC-V ISA invariant, and under-constrained circuit vulnerabilities across major zkVMs (<b>RISC Zero</b>, <b>SP1</b>, <b>Jolt</b>, <b>OpenVM</b>, <b>Pico</b>, <b>Nexus</b>, <b>Ceno</b>, <b>Powdr</b>) and Circom libraries (<b>0xPARC</b>, <b>iden3</b>, <b>Dark Forest</b>, <b>Hermez</b>, <b>Electron Labs</b>) using <i>BEAK</i> and <i>ZKAP</i> (e.g., <a href="https://github.com/openvm-org/openvm/pull/602">openvm#602</a>, <a href="https://github.com/brevis-network/pico/pull/97">pico#97</a>, <a href="https://github.com/0xPARC/zk-bug-tracker#3-circom-pairing-missing-output-check-constraint">circom-pairing</a>).
             </td>
