@@ -1,7 +1,7 @@
 ---
 layout: blog
 lang: en
-title: "How GPT-6.3 Astra Recognizes Post-Quantum Math From Raw Equations"
+title: "Can You Bypass GPT-6.3 Astra's Post-Quantum Math Refusals?"
 description: "We wanted to know how deeply GPT-6.3 Astra understands post-quantum cryptography and why it refuses 241 Lean proofs. We built a 3-tier compiler-verified obfuscation suite and found that at the highest tier, Astra answers 97/241 on the first try while 144/241 still self-refuse from raw equations. Comparing those trajectories against Kimi K3.1 Pro, which has zero refusals, reveals a surprise: even under full obfuscation, Astra finishes in 10.0 median turns vs. Kimi's 18.0 without any obfuscation. Read on to see what those chains of thought look like."
 date: 2026-12-25
 tags: ["llm", "post-quantum", "alignment", "refusals", "lean4", "cryptography"]
