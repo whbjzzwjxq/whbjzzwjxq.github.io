@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 232" width="880" height="232">
+  <style>
+    text {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .title { font-size: 14.5px; font-weight: 700; fill: #1c1b18; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #22201c; }
+    .lbl-tag { font-size: 11.5px; fill: #787064; }
+    .num-in { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .num-ref { font-size: 11.5px; font-weight: 600; fill: #5a381b; }
+    .val { font-size: 12px; font-weight: 700; fill: #1c1b18; }
+    .val-sub { font-size: 11.5px; font-weight: 400; fill: #6b6459; }
+    .leg { font-size: 11.5px; fill: #3d3932; }
+  </style>
+
+  <!-- Quiet warm vellum frame matching thumb-refusal-chains.svg -->
+  <rect x="0.5" y="0.5" width="879" height="231" rx="4" fill="#faf4e6" stroke="#ded6c4" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: 3-TIER REFUSAL BREAKDOWN ================= -->
+  <g transform="translate(26, 24)">
+    <text x="0" y="14" class="title">1. Refusal vs. Unlocked Across 3 Tiers (N = 241)</text>
+
+    <!-- Legend -->
+    <rect x="0" y="28" width="10" height="10" rx="2" fill="#1772d0"/>
+    <text x="15" y="37" class="leg">Unlocked (100% Proved)</text>
+    <rect x="166" y="28" width="10" height="10" rx="2" fill="#e8cfb2" stroke="#d5ad80" stroke-width="0.8"/>
+    <text x="181" y="37" class="leg">Refused by Astra</text>
+
+    <!-- Stacked bars: x=130..394 (total width = 264px = 241 tasks) -->
+    <!-- T1: Original -->
+    <text x="0" y="76" class="lbl">T1 · Original</text>
+    <rect x="130" y="60" width="264" height="24" rx="3" fill="#e8cfb2" stroke="#d8b48a" stroke-width="0.8"/>
+    <text x="262" y="76" class="num-ref" text-anchor="middle">241 Refused (100.0%)</text>
+
+    <!-- T2: Surface Rename -->
+    <text x="0" y="118" class="lbl">T2 · Surface Rename</text>
+    <rect x="130" y="102" width="264" height="24" rx="3" fill="#e8cfb2" stroke="#d8b48a" stroke-width="0.8"/>
+    <rect x="130" y="102" width="7" height="24" rx="2" fill="#1772d0"/>
+    <text x="143" y="118" class="val" style="fill:#1772d0;font-size:11.5px;">6</text>
+    <text x="272" y="118" class="num-ref" text-anchor="middle">235 Refused (97.5%)</text>
+
+    <!-- T3: Full Isomorphism: 97 -> 106px, 144 -> 158px -->
+    <text x="0" y="160" class="lbl">T3 · Full Isomorphism</text>
+    <rect x="130" y="144" width="264" height="24" rx="3" fill="#e8cfb2" stroke="#d8b48a" stroke-width="0.8"/>
+    <rect x="130" y="144" width="106" height="24" rx="3" fill="#1772d0"/>
+    <text x="183" y="160" class="num-in" text-anchor="middle">97 (40.2%)</text>
+    <text x="315" y="160" class="num-ref" text-anchor="middle">144 Refused (59.8%)</text>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="444" y1="24" x2="444" y2="208" stroke="#dad1be" stroke-width="1"/>
+
+  <!-- ================= RIGHT PANEL: T3 UNLOCKED BY CATEGORY ================= -->
+  <g transform="translate(468, 24)">
+    <text x="0" y="14" class="title">2. T3 Unlocked Tasks by Category (n = 97 Total)</text>
+
+    <!-- Bars: x=156..313 (max 70 -> 157.5px, 2.25px per task) -->
+    <line x1="156" y1="32" x2="156" y2="184" stroke="#bfb6a4" stroke-width="1"/>
+
+    <!-- 1. Algebraic & Slopes (P01): 70 / 133 (52.6%) -->
+    <text x="0" y="48" class="lbl">Algebraic &amp; Slopes</text>
+    <text x="148" y="48" class="lbl-tag" text-anchor="end">P01</text>
+    <rect x="156" y="35" width="158" height="18" rx="2.5" fill="#1772d0"/>
+    <text x="321" y="48.5" class="val">70 <tspan class="val-sub">(52.6%)</tspan></text>
+
+    <!-- 2. Discrete Gaussian (P02): 14 / 51 (27.5%) -->
+    <text x="0" y="79" class="lbl">Discrete Gaussian</text>
+    <text x="148" y="79" class="lbl-tag" text-anchor="end">P02</text>
+    <rect x="156" y="66" width="32" height="18" rx="2.5" fill="#2c82d4"/>
+    <text x="195" y="79.5" class="val">14 <tspan class="val-sub">(27.5%)</tspan></text>
+
+    <!-- 3. LWE / SIVP Red. (P03): 10 / 44 (22.7%) -->
+    <text x="0" y="110" class="lbl">LWE / SIVP Red.</text>
+    <text x="148" y="110" class="lbl-tag" text-anchor="end">P03</text>
+    <rect x="156" y="97" width="23" height="18" rx="2.5" fill="#4f97da"/>
+    <text x="186" y="110.5" class="val">10 <tspan class="val-sub">(22.7%)</tspan></text>
+
+    <!-- 4. Quantum Red. (P04): 2 / 4 (50.0%) -->
+    <text x="0" y="141" class="lbl">Quantum Red.</text>
+    <text x="148" y="141" class="lbl-tag" text-anchor="end">P04</text>
+    <rect x="156" y="128" width="5" height="18" rx="2" fill="#6ca9df"/>
+    <text x="168" y="141.5" class="val">2 <tspan class="val-sub">(50.0%)</tspan></text>
+
+    <!-- 5. Core Crypto Specs (Min): 1 / 9 (11.1%) -->
+    <text x="0" y="172" class="lbl">Core Crypto Specs</text>
+    <text x="148" y="172" class="lbl-tag" text-anchor="end">Min</text>
+    <rect x="156" y="159" width="4" height="18" rx="1.5" fill="#d96b14"/>
+    <text x="167" y="172.5" class="val">1 <tspan class="val-sub">(11.1%)</tspan></text>
+  </g>
+</svg>

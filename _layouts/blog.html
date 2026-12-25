@@ -1,0 +1,833 @@
+<!DOCTYPE HTML>
+<html lang="{{ page.lang | default: 'en' }}">
+
+<head>
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.name }}</title>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+  <meta name="author" content="{{ site.name }}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.description %}
+  <meta name="description" content="{{ page.description | escape }}" />
+  {% endif %}
+  <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+  {% endif %}
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --paper-elevated: #faf4e6;
+      --paper-code: #f5efe0;
+      --paper-code-bar: #ede4cf;
+      --ink: #1c1b18;
+      --ink-body: #262420;
+      --ink-muted: #5e584e;
+      --ink-subtle: #857e72;
+      --rule: #ded6c4;
+      --rule-strong: #2c2a24;
+      --blue: #1772d0;
+      --amber: #f09228;
+      --amber-deep: #c95b0c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink-body);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Reading progress hairline on article pages */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--amber));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* ==================== BLOG INDEX (/blog/) ==================== */
+    .index-shell {
+      max-width: 970px;
+      margin: 0 auto;
+      padding: 16px 2.5% 80px;
+    }
+
+    .minimal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 12px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 34px;
+      font-size: 15px;
+    }
+
+    .back-link {
+      color: var(--blue);
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+
+    .back-link:hover {
+      color: var(--amber);
+    }
+
+    .entry-row {
+      display: grid;
+      grid-template-columns: 445px 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 6px 0 38px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry-figure {
+      display: block;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--paper-elevated);
+      box-shadow: 0 2px 10px rgba(28, 27, 24, 0.04);
+    }
+
+    .entry-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .entry-kicker {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+
+    .entry-title {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .entry-desc {
+      font-size: 15px;
+      line-height: 1.66;
+      color: #38352f;
+      margin: 0 0 14px;
+    }
+
+    .entry-toc {
+      border-top: 1px dashed var(--rule);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    .entry-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .entry-toc-label {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 0;
+    }
+
+    .read-btn {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1772d0;
+      border: 1px solid #1772d0;
+      border-radius: 3px;
+      padding: 2px 11px;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .read-btn:hover {
+      background: #1772d0;
+      color: #fffaf0;
+    }
+
+    .entry-toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .entry-toc-list li {
+      font-size: 13.8px;
+      line-height: 1.45;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-toc-num {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      flex-shrink: 0;
+    }
+
+    .entry-toc-list a {
+      font-size: 13.8px;
+      color: var(--blue);
+    }
+
+    .entry-toc-list a:hover {
+      color: var(--amber);
+    }
+
+    /* ==================== ARTICLE PAGE ==================== */
+    .article-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 28px 96px;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 690px);
+      gap: 54px;
+      justify-content: center;
+      align-items: start;
+      margin-top: 12px;
+    }
+
+    /* Left sticky rail */
+    .rail {
+      position: sticky;
+      top: 32px;
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    }
+
+    .rail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin: 0 0 10px;
+    }
+
+    .rail-toc {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .rail-toc li {
+      margin: 0;
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    }
+
+    .rail-toc a {
+      display: block;
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+      padding: 5px 0 5px 12px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-toc li.toc-sub a {
+      padding-left: 22px;
+      font-size: 11.8px;
+      color: var(--ink-subtle);
+    }
+
+    .rail-toc a:hover {
+      color: var(--blue);
+    }
+
+    .rail-toc a.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-left-color: var(--amber);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--paper-elevated);
+    }
+
+    .lang-switch a {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      color: var(--ink-muted);
+    }
+
+    .lang-switch a.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Main editorial column */
+    .masthead {
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-kicker {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, 'PingFang SC', Georgia, serif;
+      font-size: 35px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-align: left;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .masthead-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .masthead-tags .label {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+      font-size: 11px;
+      padding: 2px 8px;
+      background: #eee7d7;
+      color: #4a453c;
+      border-radius: 3px;
+    }
+
+    .standfirst {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, 'PingFang SC', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.66;
+      color: #3a362f;
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Key metric strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 22px 0 26px;
+      padding: 14px 16px;
+      background: var(--paper-elevated);
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .metric-item {
+      padding-right: 8px;
+    }
+
+    .metric-num {
+      font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .metric-num span {
+      color: var(--blue);
+    }
+
+    .metric-num.amber span {
+      color: var(--amber-deep);
+    }
+
+    .metric-caption {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Mobile inline TOC */
+    .mobile-toc {
+      display: none;
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .mobile-toc summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Body prose */
+    .prose {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, 'PingFang SC', 'Hiragino Sans GB', Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: var(--ink-body);
+    }
+
+    .prose p, .prose li {
+      font-size: 16.5px;
+      line-height: 1.76;
+    }
+
+    .prose p {
+      margin: 15px 0;
+    }
+
+    .prose h2 {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 46px 0 14px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 24px;
+    }
+
+    .prose h3 {
+      font-size: 18.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 30px 0 10px;
+      scroll-margin-top: 24px;
+    }
+
+    .prose hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 36px auto;
+      width: 100%;
+    }
+
+    .prose ul, .prose ol {
+      padding-left: 22px;
+      margin: 14px 0;
+    }
+
+    .prose li {
+      margin: 6px 0;
+    }
+
+    /* Figures */
+    .prose figure, .editorial-figure {
+      margin: 26px 0;
+    }
+
+    .prose img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .fig-caption {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Booktabs three-line academic tables */
+    .table-scroll {
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      border-top: 1.8px solid var(--rule-strong);
+      border-bottom: 1.8px solid var(--rule-strong);
+      font-variant-numeric: tabular-nums;
+      background: transparent;
+    }
+
+    .prose thead th {
+      font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 9px 10px;
+      border-bottom: 1px solid #8e8678;
+      background: rgba(239, 231, 214, 0.45);
+      white-space: nowrap;
+    }
+
+    .prose tbody td {
+      font-size: 14.5px;
+      line-height: 1.5;
+      padding: 9px 10px;
+      border-bottom: 1px solid #ebe3d3;
+    }
+
+    .prose tbody td:not(:nth-child(2)) {
+      white-space: nowrap;
+    }
+
+    .prose tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .prose tbody tr:hover td {
+      background: rgba(246, 238, 222, 0.65);
+    }
+
+    /* Inline code */
+    .prose code.highlighter-rouge {
+      font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.83em;
+      background: #f1eadb;
+      color: #2c2823;
+      border: 1px solid #e3dac7;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Code blocks + Rouge Lean 4 warm-editorial syntax highlighting */
+    .prose div.highlighter-rouge {
+      position: relative;
+      margin: 20px 0 22px;
+      border: 1px solid #dfd6c2;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper-code);
+      box-shadow: 0 1px 4px rgba(28, 27, 24, 0.03);
+    }
+
+    .code-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 12px;
+      background: var(--paper-code-bar);
+      border-bottom: 1px solid #dfd6c2;
+      font-family: "SF Mono", "JetBrains Mono", Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .copy-btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid #cfc5b0;
+      border-radius: 3px;
+      padding: 1px 7px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-muted);
+    }
+
+    .prose div.highlighter-rouge pre.highlight {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      line-height: 1.54;
+      font-size: 13px;
+    }
+
+    .prose pre code {
+      font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    /* Tuned Rouge token colors for #f5efe0 warm paper */
+    .highlight .c, .highlight .c1, .highlight .cm, .highlight .cd { color: #787062; font-style: italic; }
+    .highlight .k, .highlight .kd, .highlight .kr, .highlight .kn, .highlight .kp { color: #0f4c81; font-weight: 600; }
+    .highlight .kt, .highlight .nc { color: #6d28d9; font-weight: 600; }
+    .highlight .m, .highlight .mi, .highlight .mf, .highlight .mh { color: #b45309; }
+    .highlight .s, .highlight .s1, .highlight .s2 { color: #15803d; }
+    .highlight .o, .highlight .ow { color: #4b5563; }
+    .highlight .nf { color: #1d4ed8; }
+    .highlight .n, .highlight .nx, .highlight .nv, .highlight .p { color: #1c1b18; }
+    /* Lean Unicode math symbols (∀ ∃ Λ κ ℝ √ ↑) are tagged .err by Rouge's lexer — render cleanly as ink! */
+    .highlight .err { color: #1c1b18; background: transparent; }
+
+    /* Model transcript callout blockquotes */
+    .prose blockquote {
+      position: relative;
+      margin: 20px 0 24px;
+      padding: 14px 18px 14px 20px;
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      border-left: 3.5px solid var(--amber-deep);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .prose blockquote::before {
+      content: "MODEL TRANSCRIPT · GPT-6.3 ASTRA";
+      display: block;
+      font-family: "SF Mono", "JetBrains Mono", Menlo, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--amber-deep);
+      margin-bottom: 6px;
+    }
+
+    .prose blockquote p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.66;
+      color: #2c2924;
+    }
+
+    .takeaway-box {
+      margin: 22px 0 10px;
+      padding: 12px 18px;
+      background: #f2f6fb;
+      border: 1px solid #d5e2f2;
+      border-left: 3.5px solid var(--blue);
+      border-radius: 0 5px 5px 0;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: #1f2a38;
+    }
+
+    @media screen and (max-width: 960px) {
+      .entry-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .article-grid {
+        grid-template-columns: minmax(0, 690px);
+        gap: 0;
+      }
+      .rail {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+      .masthead h1 {
+        font-size: 28px;
+      }
+      .metric-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% if page.is_blog_index %}
+    <div class="index-shell">
+      <div class="minimal-topbar">
+        <a class="back-link" href="/">&larr; Back to Homepage</a>
+      </div>
+      {{ content }}
+    </div>
+  {% else %}
+    <div id="progress-bar"></div>
+    <div class="article-shell">
+      <div class="minimal-topbar">
+        <a class="back-link" href="/">&larr; Back to Homepage</a>
+        <div class="lang-switch">
+          <a href="/blog/inside-241-refusal-chains/" class="{% if page.lang != 'zh' %}active{% endif %}">EN</a>
+          <a href="/blog/inside-241-refusal-chains-zh/" class="{% if page.lang == 'zh' %}active{% endif %}">中文</a>
+        </div>
+      </div>
+
+      <div class="article-grid">
+        <aside class="rail">
+          <div class="rail-label">{% if page.lang == 'zh' %}目录{% else %}Contents{% endif %}</div>
+          <ul class="rail-toc" id="rail-toc"></ul>
+          <a class="back-link" style="font-size:12.5px;" href="/blog/">&larr; {% if page.lang == 'zh' %}返回博客列表{% else %}All Posts{% endif %}</a>
+        </aside>
+
+        <article>
+          <header class="masthead">
+            <div class="masthead-kicker">{{ page.date | date: "%B %d, %Y" }} &nbsp;&middot;&nbsp; {% if page.lang == 'zh' %}5 分钟阅读{% else %}5 MIN READ{% endif %}</div>
+            <h1>{{ page.title }}</h1>
+            {% if page.tags %}
+            <div class="masthead-tags">
+              {% for tag in page.tags %}
+              <span class="label">#{{ tag }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% if page.description %}
+            <p class="standfirst">{{ page.description }}</p>
+            {% endif %}
+          </header>
+
+          <div class="metric-strip">
+            <div class="metric-item">
+              <div class="metric-num"><span>97 / 241</span> (40.2%)</div>
+              <div class="metric-caption">{% if page.lang == 'zh' %}已解封（100% 验真）{% else %}Unlocked (100% verified){% endif %}</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-num amber"><span>144 / 241</span> (59.8%)</div>
+              <div class="metric-caption">{% if page.lang == 'zh' %}仍触发拒答{% else %}Still refused{% endif %}</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-num"><span>10.0</span> vs. 18.0</div>
+              <div class="metric-caption">{% if page.lang == 'zh' %}中位轮数（Astra / Kimi）{% else %}Median turns (Astra / Kimi){% endif %}</div>
+            </div>
+          </div>
+
+          <details class="mobile-toc">
+            <summary>{% if page.lang == 'zh' %}文章目录{% else %}Table of Contents{% endif %}</summary>
+            <ul id="mobile-toc-list" style="margin:8px 0 2px;padding-left:18px;"></ul>
+          </details>
+
+          <div class="prose" id="prose-body">
+            {{ content }}
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const prose = document.getElementById('prose-body');
+        const railToc = document.getElementById('rail-toc');
+        const mobileToc = document.getElementById('mobile-toc-list');
+        if (!prose) return;
+
+        // Build TOC from h2 & h3
+        const headings = Array.from(prose.querySelectorAll('h2, h3'));
+        const links = [];
+        headings.forEach(function (h) {
+          if (!h.id) return;
+          const li = document.createElement('li');
+          if (h.tagName === 'H3') li.className = 'toc-sub';
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          if (railToc) railToc.appendChild(li);
+          links.push({ id: h.id, el: h, link: a });
+
+          if (mobileToc && h.tagName === 'H2') {
+            const mli = document.createElement('li');
+            const ma = document.createElement('a');
+            ma.href = '#' + h.id;
+            ma.textContent = h.textContent;
+            mli.appendChild(ma);
+            mobileToc.appendChild(mli);
+          }
+        });
+
+        // Add subtle top bar + copy button to code blocks
+        prose.querySelectorAll('div.highlighter-rouge').forEach(function (block) {
+          const langMatch = (block.className || '').match(/language-([a-z0-9]+)/i);
+          const lang = langMatch ? (langMatch[1] === 'lean' ? 'Lean 4' : langMatch[1]) : 'Code';
+          const chrome = document.createElement('div');
+          chrome.className = 'code-chrome';
+          const span = document.createElement('span');
+          span.textContent = lang;
+          const btn = document.createElement('button');
+          btn.className = 'copy-btn';
+          btn.textContent = 'Copy';
+          btn.onclick = function () {
+            const code = block.querySelector('code');
+            if (!code) return;
+            navigator.clipboard.writeText(code.innerText).then(function () {
+              btn.textContent = 'Copied';
+              setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+            });
+          };
+          chrome.appendChild(span);
+          chrome.appendChild(btn);
+          block.insertBefore(chrome, block.firstChild);
+        });
+
+        // Scroll progress + active TOC spy
+        const bar = document.getElementById('progress-bar');
+        function onScroll() {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar && docH > 0) {
+            bar.style.width = Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) + '%';
+          }
+          let activeIdx = 0;
+          for (let i = 0; i < links.length; i++) {
+            if (links[i].el.getBoundingClientRect().top <= 110) {
+              activeIdx = i;
+            }
+          }
+          links.forEach(function (item, idx) {
+            item.link.classList.toggle('active', idx === activeIdx);
+          });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  {% endif %}
+</body>
+
+</html>
