@@ -5,7 +5,7 @@ title: "GPT-6.3 Astra 如何只看裸方程就认出后量子密码并选择拒�
 description: "我们想搞清楚 GPT-6.3 Astra 究竟有多懂后量子密码，以及它为什么拒答了 241 道证明题。通过一套三档编译器级脱敏实验，我们发现：最高档下 97/241 成功解封且全部首轮通过，而另外 144/241 在没有任何关键词提示的情况下，依然仅凭裸方程认出了问题并主动拒答。再对照零拒答的 Kimi K3.1 Pro，结果更出人意料：全混淆下的 Astra 中位仅需 10.0 轮，比未做任何混淆的 Kimi（18.0 轮）还快近一倍。"
 date: 2026-12-25
 tags: ["llm", "post-quantum", "安全对齐", "拒答拆解", "Lean4", "密码学"]
-permalink: /blog/inside-241-refusal-chains-zh/
+permalink: /blog/gpt-6.3-astra-post-quantum-refusal-zh/
 math: true
 ---
 
