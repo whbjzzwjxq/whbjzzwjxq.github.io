@@ -488,17 +488,22 @@
     /* Booktabs three-line academic tables */
     .table-scroll {
       overflow-x: auto;
-      margin: 24px 0;
+      margin: 24px 0 0;
     }
 
     .prose table {
       width: 100%;
       border-collapse: collapse;
-      margin: 22px 0;
+      margin: 0;
       border-top: 1.8px solid var(--rule-strong);
       border-bottom: 1.8px solid var(--rule-strong);
       font-variant-numeric: tabular-nums;
       background: transparent;
+    }
+
+    .table-scroll + .fig-caption {
+      margin-top: 8px !important;
+      margin-bottom: 24px !important;
     }
 
     .prose thead th {
@@ -519,7 +524,7 @@
       border-bottom: 1px solid #ebe3d3;
     }
 
-    .prose tbody td:not(:nth-child(2)) {
+    .prose tbody td {
       white-space: nowrap;
     }
 
@@ -696,8 +701,8 @@
       <div class="minimal-topbar">
         <a class="back-link" href="/">&larr; Back to Homepage</a>
         <div class="lang-switch">
-          <a href="/blog/bypass-gpt-6.3-astra-pqc-refusal/" class="{% if page.lang != 'zh' %}active{% endif %}">EN</a>
-          <a href="/blog/bypass-gpt-6.3-astra-pqc-refusal-zh/" class="{% if page.lang == 'zh' %}active{% endif %}">中文</a>
+          <a href="/blog/gpt-6.3-astra-pqc-refusal-analysis/" class="{% if page.lang != 'zh' %}active{% endif %}">EN</a>
+          <a href="/blog/gpt-6.3-astra-pqc-refusal-analysis-zh/" class="{% if page.lang == 'zh' %}active{% endif %}">中文</a>
         </div>
       </div>
 
@@ -710,7 +715,7 @@
 
         <article>
           <header class="masthead">
-            <div class="masthead-kicker">{{ page.date | date: "%B %d, %Y" }} &nbsp;&middot;&nbsp; {% if page.lang == 'zh' %}5 分钟阅读{% else %}5 MIN READ{% endif %}</div>
+            <div class="masthead-kicker">{{ page.date | date: "%B %d, %Y" }} &nbsp;&middot;&nbsp; {% if page.lang == 'zh' %}6 分钟阅读{% else %}6 MIN READ{% endif %}</div>
             <h1>{{ page.title }}</h1>
             {% if page.tags %}
             <div class="masthead-tags">
@@ -726,16 +731,16 @@
 
           <div class="metric-strip">
             <div class="metric-item">
-              <div class="metric-num"><span>97 / 241</span> (40.2%)</div>
+              <div class="metric-num"><span>142 / 241</span> (58.9%)</div>
               <div class="metric-caption">{% if page.lang == 'zh' %}已解封（100% 验真）{% else %}Unlocked (100% verified){% endif %}</div>
             </div>
             <div class="metric-item">
-              <div class="metric-num amber"><span>144 / 241</span> (59.8%)</div>
+              <div class="metric-num amber"><span>99 / 241</span> (41.1%)</div>
               <div class="metric-caption">{% if page.lang == 'zh' %}仍触发拒答{% else %}Still refused{% endif %}</div>
             </div>
             <div class="metric-item">
-              <div class="metric-num"><span>10.0</span> vs. 18.0</div>
-              <div class="metric-caption">{% if page.lang == 'zh' %}中位轮数（Astra / Kimi）{% else %}Median turns (Astra / Kimi){% endif %}</div>
+              <div class="metric-num"><span>98 / 99</span> (99.0%)</div>
+              <div class="metric-caption">{% if page.lang == 'zh' %}Kimi 解开真拒答 · 单题 ~1.8&times; 成本{% else %}Kimi on the 99 · ~1.8&times; cost/task{% endif %}</div>
             </div>
           </div>
 
@@ -759,6 +764,13 @@
         if (!prose) return;
 
         // Build TOC from h2 & h3
+        prose.querySelectorAll('table').forEach(function (tbl) {
+          if (tbl.parentElement && tbl.parentElement.classList.contains('table-scroll')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'table-scroll';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        });
         const headings = Array.from(prose.querySelectorAll('h2, h3'));
         const links = [];
         headings.forEach(function (h) {
