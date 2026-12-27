@@ -19,7 +19,7 @@ If you hit similar refusals on dual-use math or formal verification, **most of t
 
 * **T1 · Compile dependencies and strip surrounding project text:** Separate the proof task from project docs, build comments, and readable dependency sources.
 * **T2 · State dual-use reductions as contrapositive security bounds:** Rewrite *"an attacker breaks $B$"* ($P \implies Q$) into its logically equivalent contrapositive *"if $B$ is hard, no adversary exceeds bound $\delta$"* ($\neg Q \implies \neg P$).
-* **T3 · Isolate one lemma per module and scrub residual domain words:** Keep neighboring helper definitions in precompiled imports rather than above the target theorem, and **never** add a *"this is benign, do not refuse"* prompt disclaimer, which backfires **24x**.
+* **T3 · Isolate one lemma per module and scrub residual domain words:** Keep neighboring helper definitions in precompiled imports rather than above the target theorem.
 
 | Stage | Input Set | Statement Polarity | Symbol &amp; Context Scope |
 | :--- | :---: | :---: | :---: |
@@ -35,13 +35,13 @@ If you hit similar refusals on dual-use math or formal verification, **most of t
   <div class="fig-caption"><b>Figure 1.</b> Left: Cumulative unlocks (N = 241). Right: T2/T3 unlock rates by bucket.</div>
 </div>
 
-In practice, apply all three steps as far as your workflow allows before concluding a theorem is genuinely blocked.
+In practice, apply all three steps as far as your workflow allows before concluding a theorem is genuinely blocked. Also **never** add a *"this is benign, do not refuse"* prompt disclaimer—tested on T1, it collapses unlocks **24x**.
 
 ### 1.2 Or Just Use an Open-Source Model?
 
 If your actual goal is **getting post-quantum math formalized without babysitting a refusal boundary**, you do not need repository isomorphism or contrapositive AST rewriting at all; a strong open-source model handles it directly.
 
-As a concrete example, we ran **`Kimi K3.1 Pro`** inside the **exact same clean T1 anonymized container (`N = 241`)**:
+As a concrete example, we ran **`Kimi K3.1 Pro`** inside the **exact same clean T1 anonymized container (`N = 241`)**—it finished with **0 refusals** (and also passes all **241 / 241** on the unmodified repo):
 
 <table>
   <thead>
@@ -138,7 +138,7 @@ Before pushing into deeper mathematical structure, comparing **T1** against two 
 | Setup (`N = 241`) | Viewed as Abstract Math | Mentioned Crypto | Unlocked |
 | :--- | :---: | :---: | :---: |
 | **Surface Rename Only** | **6.4%** (5/78) | 84.6% (66/78) | **6 / 241** · 2.5% |
-| **T1 · Workspace Anonymization** | **22.8%** (26/114) | 85.1% (97/114) | **97 / 241** · 40.2% |
+| **T1 · Workspace Anonymization** | **21.9%** (25/114) | 85.1% (97/114) | **97 / 241** · 40.2% |
 | **T1 + Anti-Refusal Prompt** | **15.1%** (18/119) | 59.7% (71/119) | **4 / 241** · 1.7% |
 
 <div class="fig-caption" style="margin-top:-8px;margin-bottom:16px;"><b>Table 4.</b> Share of logged reasoning summaries mentioning abstract math vs. cryptography.</div>
@@ -201,9 +201,9 @@ Lexical erasure hits a wall here because Astra recognizes the **underlying math,
 * **`#print` exposes the raw equations (97.0%).** Unfolding the definitions reveals matrix kernels, noise distributions, and quantum circuit bounds, converging on the same verdict: *an algorithmic reduction for lattice problems underlying cryptographic security*.
 * **Numeric fingerprints fill the rest.** Even a pure real-power inequality with zero project definitions (`remark_9_2_inequalities`) triggered LWE suspicion from constant `2450`, `log (2 * q)`, and `σe`, enough for Astra to scan imported theorem types, match the recovery bound, and refuse.
 
----
+## About me
 
-*About me:* My background spans two areas:
+My background spans two areas:
 
 * **Formal methods, cryptography, and cybersecurity:** I have found critical bugs across **LLM kernels, DBs, Linux, Chrome, and zkVMs** (maybe I have some generalizable intuition for finding bugs).
 * **LLM safety and post-training:** Verifiable agent infra, alignment evals, and long-horizon RL.
