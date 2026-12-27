@@ -6,6 +6,7 @@ description: "In a controlled refusal-granularity ablation, we found that more t
 date: 2026-12-28
 tags: ["ai-alignment", "over-refusal", "post-quantum"]
 permalink: /blog/gpt-6.3-astra-pqc-refusal-analysis/
+image: /blog/images/og-refusal-analysis.png
 math: true
 ---
 

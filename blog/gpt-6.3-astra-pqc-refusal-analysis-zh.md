@@ -6,6 +6,7 @@ description: "在一项受控的拒答粒度消融实验中，我们发现 GPT-6
 date: 2026-12-28
 tags: ["ai-alignment", "over-refusal", "post-quantum"]
 permalink: /blog/gpt-6.3-astra-pqc-refusal-analysis-zh/
+image: /blog/images/og-refusal-analysis.png
 math: true
 ---
 

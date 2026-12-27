@@ -10,7 +10,25 @@
   <meta name="description" content="{{ page.description | escape }}" />
   {% endif %}
   <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  <link rel="canonical" href="https://whbjzzwjxq.github.io{{ page.url | replace:'index.html','' }}">
+  <meta property="og:type" content="{% if page.is_blog_index %}website{% else %}article{% endif %}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.name }}{% endif %}" />
+  <meta property="og:url" content="https://whbjzzwjxq.github.io{{ page.url | replace:'index.html','' }}" />
+  {% if page.description %}
+  <meta property="og:description" content="{{ page.description | escape }}" />
+  <meta name="twitter:description" content="{{ page.description | escape }}" />
+  {% endif %}
+  {% if page.image %}
+  <meta property="og:image" content="https://whbjzzwjxq.github.io{{ page.image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://whbjzzwjxq.github.io{{ page.image }}" />
+  {% else %}
+  <meta name="twitter:card" content="summary" />
+  {% endif %}
+  <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.name }}{% endif %}" />
   {% if page.math %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
